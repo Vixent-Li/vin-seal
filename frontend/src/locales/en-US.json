@@ -340,6 +340,8 @@
   "update.downloading": "Downloading {received} / {total}",
   "update.verifying": "Verifying package…",
   "update.applying": "Quitting to finish the update…",
+  "update.installing": "Finishing the update…",
+  "update.installNotice": "The app will now quit to finish the update (about 1 minute in total) and restart automatically — please do not launch it manually.",
   "update.failed": "Update failed: {message}",
   "settings.updateAutoOn": "On",
   "settings.updateAutoOff": "Off",

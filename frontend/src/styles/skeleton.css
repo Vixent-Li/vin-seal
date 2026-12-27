@@ -73,6 +73,7 @@
   border: none;
   cursor: pointer;
   padding: 0;
+  color: inherit;
 }
 
 .app-sidebar__collapse {
@@ -364,6 +365,36 @@
 
 .status-lamp--pending {
   opacity: 0.5;
+}
+
+/* ---------- 更新进度：流动跑马灯（提示"仍在进行中"，配合更新结束语义） ---------- */
+.update-marquee {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-hover);
+}
+
+.update-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36%;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  animation: update-flow 1.4s ease infinite;
+}
+
+@keyframes update-flow {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(310%);
+  }
 }
 
 .app-sidebar--collapsed .system-block {

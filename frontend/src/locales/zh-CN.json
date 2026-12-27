@@ -340,6 +340,8 @@
   "update.downloading": "正在下载 {received} / {total}",
   "update.verifying": "正在校验更新包…",
   "update.applying": "正在退出以完成更新…",
+  "update.installing": "正在完成更新…",
+  "update.installNotice": "应用即将退出并自动完成剩余步骤（全程约 1 分钟），完成后自动重启——期间请勿手动启动应用。",
   "update.failed": "更新失败：{message}",
   "settings.updateAutoOn": "启用",
   "settings.updateAutoOff": "关闭",

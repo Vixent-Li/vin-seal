@@ -11,8 +11,8 @@ interface AboutDialogProps {
   onClose: () => void
 }
 
-export const APP_VERSION = 'Beta 0.1.1' // i18n-exempt 版本号（与 config.APP_VERSION 同步）
-export const APP_SEMVER = '0.1.1' // i18n-exempt 语义化版本（与 config.APP_SEMVER / 发布 tag 同步）
+export const APP_VERSION = 'Beta 0.1.2' // i18n-exempt 版本号（与 config.APP_VERSION 同步）
+export const APP_SEMVER = '0.1.2' // i18n-exempt 语义化版本（与 config.APP_SEMVER / 发布 tag 同步）
 
 function InfoRow(props: { label: string; value: string; mono?: boolean }) {
   return (

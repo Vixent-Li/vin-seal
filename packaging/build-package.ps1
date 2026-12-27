@@ -90,10 +90,28 @@ Copy-Item (Join-Path $PSScriptRoot 'install-redist.ps1') (Join-Path $Release 'in
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
 Set-Content -Path "$zip.sha256" -Value "$hash  $(Split-Path $zip -Leaf)" -Encoding ascii
 
+# ---------------------------------------------------------------- 轻量更新包（变更集：exe + 代码/界面资源）
+# 字体与运行库沿用旧版（合并覆盖语义），体积约为全量包 1/3；依赖大版本变化时该包不发布，更新器自动回退全量包
+$UpdStaging = Join-Path $Root 'build\update-staging'
+if (Test-Path $UpdStaging) { Remove-Item $UpdStaging -Recurse -Force }
+$UpdRoot = Join-Path $UpdStaging 'VIN-Seal'
+New-Item -ItemType Directory -Path $UpdRoot -Force | Out-Null
+Copy-Item (Join-Path $Dist 'VIN-Seal.exe') $UpdRoot
+New-Item -ItemType Directory -Path (Join-Path $UpdRoot '_internal\frontend') -Force | Out-Null
+Copy-Item (Join-Path $Dist '_internal\frontend\out') (Join-Path $UpdRoot '_internal\frontend\out') -Recurse -Force
+Remove-Item (Join-Path $UpdRoot '_internal\frontend\out\fonts') -Recurse -Force -ErrorAction SilentlyContinue
+Copy-Item (Join-Path $Dist '_internal\backend') (Join-Path $UpdRoot '_internal\backend') -Recurse -Force
+$updZip = Join-Path $Release "VIN-Seal-v$version-update.zip"
+if (Test-Path $updZip) { Remove-Item $updZip -Force }
+Compress-Archive -Path (Join-Path $UpdStaging 'VIN-Seal') -DestinationPath $updZip
+$updHash = (Get-FileHash $updZip -Algorithm SHA256).Hash.ToLower()
+Set-Content -Path "$updZip.sha256" -Value "$updHash  $(Split-Path $updZip -Leaf)" -Encoding ascii
+
 Write-Host ""
 Write-Host "[build-package] 完成"
 Write-Host "  产物目录 : $Dist"
 Write-Host "  发布包   : $zip"
+Write-Host "  轻量更新 : $updZip"
 Write-Host "  SHA256   : $hash"
 Write-Host "  运行前置 : release\install-redist.ps1（WebView2 / VC++ 静默安装，可随包分发）"
 exit 0

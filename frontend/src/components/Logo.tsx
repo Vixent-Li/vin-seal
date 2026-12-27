@@ -81,7 +81,15 @@ export default function Logo({ size = 'md', markOnly = false, className = '', st
     <span
       aria-label="VIN-Seal"
       className={className}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: s.gapPx, userSelect: 'none', ...style }}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: s.gapPx,
+        userSelect: 'none',
+        // 字标 fill=currentColor：显式给主题墨色（按钮内不继承 UA 默认黑，明暗双态自适应）
+        color: 'var(--text-primary)',
+        ...style,
+      }}
     >
       <BrandMark size={s.mark} />
       {!markOnly && (

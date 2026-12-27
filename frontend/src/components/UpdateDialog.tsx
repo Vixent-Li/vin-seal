@@ -24,10 +24,11 @@ function formatMB(bytes: number): string {
 export default function UpdateDialog({ info, onClose }: UpdateDialogProps) {
   const t = useT()
   const [state, setState] = useState<UpdateState | null>(null)
+  const [restarting, setRestarting] = useState(false)
   const timerRef = useRef<number | null>(null)
 
   const phase = state?.phase ?? 'idle'
-  const busy = phase === 'downloading' || phase === 'verifying' || phase === 'applying'
+  const busy = restarting || phase === 'downloading' || phase === 'verifying' || phase === 'applying'
   const percent =
     state && state.total > 0 ? Math.min(100, Math.round((state.received / state.total) * 100)) : 0
 
@@ -81,7 +82,11 @@ export default function UpdateDialog({ info, onClose }: UpdateDialogProps) {
           setState(next)
           if (next.phase === 'ready') {
             stopPolling()
-            await handleApply()
+            // 不立即消失：先亮"即将重启完成更新"视图（约 4.5s），避免"已经结束"错觉
+            setRestarting(true)
+            window.setTimeout(() => {
+              void handleApply()
+            }, 4500)
           } else if (next.phase === 'error') {
             stopPolling()
           }
@@ -126,7 +131,14 @@ export default function UpdateDialog({ info, onClose }: UpdateDialogProps) {
 
         {(busy || phase === 'error') && (
           <div style={{ marginTop: 'var(--gap-md)' }}>
-            {busy && (
+            {restarting && (
+              <>
+                <div className="update-marquee" />
+                <p style={{ marginTop: 10, fontWeight: 600 }}>{t('update.installing')}</p>
+                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>{t('update.installNotice')}</p>
+              </>
+            )}
+            {!restarting && busy && (
               <>
                 <div
                   style={{

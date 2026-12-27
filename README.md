@@ -27,7 +27,7 @@ A desktop app for keeping contracts, receipts and invoices in order. Everything 
 
 ## Install
 
-1. Download `VIN-Seal-v0.1.0-win64.zip` from [Releases](https://github.com/Vixent-Li/vin-seal/releases) and unzip it anywhere.
+1. Download `VIN-Seal-v0.1.2-win64.zip` from [Releases](https://github.com/Vixent-Li/vin-seal/releases) and unzip it anywhere.
 2. If the app asks, run `install-redist.ps1` once to install WebView2 Runtime / VC++ x64.
 3. Run `VIN-Seal.exe`. Your data lives in the `data/` folder next to it.
 

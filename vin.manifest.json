@@ -1,7 +1,7 @@
 {
   "id": "vin-seal",
   "name": "VIN-Seal 微章",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "轻量级单机合同与单据全生命周期管理器：AES-256 全库加密、三级回收站、动态单据矩阵、等宽数据对齐",
   "repo_visibility": "public",
   "desktop_shell": "pywebview",

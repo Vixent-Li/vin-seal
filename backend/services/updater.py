@@ -92,6 +92,12 @@ def zip_asset_name(latest: object) -> str:
     return f"{APP_NAME}-v{major}.{minor}.{patch}{ZIP_SUFFIX}"
 
 
+def update_zip_name(latest: object) -> str:
+    """轻量更新包（exe + 代码/界面资源，不含字体与运行库）；发布未挂该资产时回退全量包。"""
+    major, minor, patch = parse_version(latest)
+    return f"{APP_NAME}-v{major}.{minor}.{patch}-update{ZIP_SUFFIX}"
+
+
 def is_newer(latest: object, current: object = config.APP_SEMVER) -> bool:
     return parse_version(latest) > parse_version(current)
 
@@ -131,6 +137,8 @@ def check_update() -> dict:
         "has_update": bool(tag) and is_newer(tag),
         "zip_name": zip_name,
         "zip_ready": zip_name in assets,
+        "update_zip_name": update_zip_name(tag) if tag else "",
+        "update_zip_ready": bool(tag) and update_zip_name(tag) in assets,
         "notes": str(payload.get("body") or ""),
         "page_url": str(payload.get("html_url") or RELEASES_PAGE),
         "published_at": str(payload.get("published_at") or ""),
@@ -173,18 +181,21 @@ def _download_worker() -> None:
         if not is_newer(latest):
             raise UpdateError("已是最新版本")
         zip_name = zip_asset_name(latest)
+        update_name = update_zip_name(latest)
         assets = {
             str(a.get("name") or ""): str(a.get("browser_download_url") or "")
             for a in payload.get("assets") or []
         }
-        if zip_name not in assets or not assets[zip_name]:
+        # 优先轻量更新包（变更集，下载更小更快）；发布未挂该资产时回退全量包
+        chosen = update_name if assets.get(update_name) else zip_name
+        if not assets.get(chosen):
             raise UpdateError("发布包尚未上传（缺 zip 资产）")
-        sha_name = f"{zip_name}.sha256"
+        sha_name = f"{chosen}.sha256"
         if sha_name not in assets or not assets[sha_name]:
             raise UpdateError("发布包缺少 SHA256 清单（缺 .sha256 资产）")
 
         workdir = _temp_dir()
-        zip_path = workdir / zip_name
+        zip_path = workdir / chosen
         sha_path = workdir / sha_name
         for stale in workdir.glob(f"*{ZIP_SUFFIX}"):
             stale.unlink(missing_ok=True)
@@ -233,6 +244,46 @@ param(
   [Parameter(Mandatory=$true)][string]$LogFile
 )
 $ErrorActionPreference = 'Stop'
+
+# ---- progress splash (visible all the way, so it never looks "done" early) ----
+$script:splash = $null
+$script:splashLabel = $null
+function Show-Splash([string]$Title) {{
+  try {{
+    Add-Type -AssemblyName System.Windows.Forms | Out-Null
+    Add-Type -AssemblyName System.Drawing | Out-Null
+    $script:splash = New-Object System.Windows.Forms.Form
+    $script:splash.Text = $Title
+    $script:splash.Size = New-Object System.Drawing.Size(420, 150)
+    $script:splash.StartPosition = 'CenterScreen'
+    $script:splash.FormBorderStyle = 'FixedDialog'
+    $script:splash.MaximizeBox = $false
+    $script:splash.MinimizeBox = $false
+    $script:splash.TopMost = $true
+    $script:splashLabel = New-Object System.Windows.Forms.Label
+    $script:splashLabel.AutoSize = $true
+    $script:splashLabel.Location = New-Object System.Drawing.Point(24, 22)
+    $script:splashLabel.Text = '...'
+    $bar = New-Object System.Windows.Forms.ProgressBar
+    $bar.Style = 'Marquee'
+    $bar.MarqueeAnimationSpeed = 28
+    $bar.Location = New-Object System.Drawing.Point(24, 60)
+    $bar.Size = New-Object System.Drawing.Size(368, 16)
+    $script:splash.Controls.Add($script:splashLabel)
+    $script:splash.Controls.Add($bar)
+    $script:splash.Show()
+    [System.Windows.Forms.Application]::DoEvents()
+  }} catch {{ }}
+}}
+function Step([string]$Text) {{
+  try {{
+    if ($script:splash) {{ $script:splashLabel.Text = $Text; $script:splash.Refresh(); [System.Windows.Forms.Application]::DoEvents() }}
+  }} catch {{ }}
+}}
+function Close-Splash {{
+  try {{ if ($script:splash) {{ $script:splash.Close(); $script:splash.Dispose(); $script:splash = $null }} }} catch {{ }}
+}}
+
 function Log([string]$Message) {{
   "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Message" | Out-File -FilePath $LogFile -Append -Encoding utf8
 }}
@@ -249,16 +300,20 @@ function Restore-Backup([string]$Backup, [string]$To) {{
   Copy-Program -From $Backup -To $To
 }}
 
+Show-Splash '{app} Update'
 try {{
+  Step 'Waiting for {app} to exit...'
   Log "wait for app pid $AppPid"
   $proc = Get-Process -Id $AppPid -ErrorAction SilentlyContinue
   if ($proc) {{ Wait-Process -Id $AppPid -Timeout 90 -ErrorAction SilentlyContinue }}
-  if (Get-Process -Id $AppPid -ErrorAction SilentlyContinue) {{ Log "app did not exit, abort"; exit 1 }}
+  if (Get-Process -Id $AppPid -ErrorAction SilentlyContinue) {{ Log "app did not exit, abort"; Close-Splash; exit 1 }}
 
   if (Test-Path -LiteralPath $BackupDir) {{ Remove-Item -LiteralPath $BackupDir -Recurse -Force }}
+  Step 'Backing up current version...'
   Copy-Program -From $InstallDir -To $BackupDir
   Log "backup done -> $BackupDir"
 
+  Step 'Replacing files (about 1 minute, please keep on)...'
   $stage = Join-Path (Split-Path -Parent $LogFile) 'stage'
   if (Test-Path -LiteralPath $stage) {{ Remove-Item -LiteralPath $stage -Recurse -Force }}
   Expand-Archive -LiteralPath $ZipPath -DestinationPath $stage -Force
@@ -267,25 +322,32 @@ try {{
   Copy-Item -Path (Join-Path $inner.FullName '*') -Destination $InstallDir -Recurse -Force
   Log "new files in place"
 
+  Step 'Starting new version...'
   $newProc = Start-Process -FilePath (Join-Path $InstallDir $ExeName) -WorkingDirectory $InstallDir -PassThru
+  Step 'Verifying startup...'
   Start-Sleep -Seconds 12
   if ($newProc.HasExited) {{
     Log "new build died, rollback"
+    Step 'Update failed - restoring previous version...'
     Restore-Backup -Backup $BackupDir -To $InstallDir
     Start-Process -FilePath (Join-Path $InstallDir $ExeName) -WorkingDirectory $InstallDir
     Log "rollback done, old build restarted"
+    Close-Splash
     exit 2
   }}
   Remove-Item -LiteralPath $BackupDir -Recurse -Force
   Remove-Item -LiteralPath $ZipPath -Force -ErrorAction SilentlyContinue
   Log "update success"
+  Close-Splash
   exit 0
 }} catch {{
   Log "fatal: $($_.Exception.Message)"
+  Step 'Update failed - restoring previous version...'
   if (Test-Path -LiteralPath $BackupDir) {{
     Restore-Backup -Backup $BackupDir -To $InstallDir
     Log "rollback attempted"
   }}
+  Close-Splash
   exit 1
 }}
 """

@@ -27,7 +27,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/Vixent-Li/vin-seal/releases) 下载 `VIN-Seal-v0.1.0-win64.zip`，解压到任意位置。
+1. 从 [Releases](https://github.com/Vixent-Li/vin-seal/releases) 下载 `VIN-Seal-v0.1.2-win64.zip`，解压到任意位置。
 2. 如应用提示，运行一次 `install-redist.ps1` 安装 WebView2 Runtime / VC++ x64。
 3. 运行 `VIN-Seal.exe`。数据保存在旁边的 `data/` 文件夹里。
 
