@@ -1,0 +1,371 @@
+/* ============================================================
+   家族界面骨架：左侧栏（universal-standards.md §8.2 二版 + 用户七条修订）
+   ① 品牌区 ② 明暗/中英分段钮 ③ 时间栏 ④ 功能块 ⑤ 实况信息栏
+   可拖拽调宽（200~360px，拖到头自动收起）；收起态 68px 图标化，
+   hover 悬浮标题（延迟浮现，默认不显示）。
+   仅结构性布局；配色/材质取 token（主题双态自动跟随）
+   ============================================================ */
+
+.app-shell--sided {
+  flex-direction: row;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: var(--gap-lg) var(--gap-md);
+  background-color: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  transition: background-color var(--transition), border-color var(--transition), width 120ms ease-out;
+}
+
+.app-sidebar--collapsed {
+  padding: var(--gap-lg) 10px;
+  align-items: stretch;
+}
+
+/* ---------- hover 悬浮标题（延迟浮现，默认隐藏；收起态图标按钮用） ---------- */
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--text-primary);
+  color: var(--bg-card);
+  font-size: 15px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease-out 400ms;
+  z-index: 60;
+  box-shadow: var(--shadow-soft);
+}
+
+[data-tip]:hover::after {
+  opacity: 1;
+}
+
+/* ---------- ① 品牌区 ---------- */
+.app-sidebar__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  padding-bottom: var(--gap-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-sidebar__logo {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.app-sidebar__collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.app-sidebar__collapse:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.app-sidebar--collapsed .app-sidebar__brand {
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+/* ---------- ② 分段双选钮（明暗 / 中英，恒定单行两组均分） ---------- */
+.app-sidebar__appearance {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--gap-sm);
+}
+
+.seg-group {
+  display: inline-flex;
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.seg-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 7px 8px;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--border-color);
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.seg-btn--active {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.seg-btn--active:hover {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.seg-btn--wide {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.app-sidebar--collapsed .seg-btn {
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  line-height: 1;
+}
+
+.app-sidebar--collapsed .seg-btn + .seg-btn {
+  border-left: 1px solid var(--border-color);
+}
+
+/* ---------- ③ 时间栏（时分秒大字 > 年月日 > 时区下拉） ---------- */
+.time-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.time-strip__time {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-strip__date {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* 自绘时区下拉（宣纸风；菜单悬浮于侧栏之上） */
+.tz-select {
+  position: relative;
+  margin-top: 2px;
+}
+
+.tz-select__btn {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: 'Roboto Mono', 'Noto Sans SC', monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.tz-select__btn:hover,
+.tz-select__btn--open {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.tz-select__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 232px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card-solid, var(--bg-card));
+  box-shadow: var(--shadow-soft);
+  z-index: 70;
+}
+
+.tz-select__item {
+  padding: 6px 10px;
+  border-radius: var(--radius-xs, 4px);
+  color: var(--text-secondary);
+  font-family: 'Roboto Mono', 'Noto Sans SC', monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.tz-select__item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tz-select__item--active {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.tz-select__item--active:hover {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* ---------- ④ 功能块 ---------- */
+.app-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* 小高度窗口：导航区内部滚动兜底，品牌/时间栏/状态灯始终可见 */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.app-sidebar .nav-pill {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 15px 16px;
+  line-height: 1.75;
+}
+
+.app-sidebar__hero {
+  min-height: 46px;
+  gap: var(--gap-sm);
+}
+
+.app-sidebar--collapsed .nav-pill,
+.app-sidebar--collapsed .app-sidebar__hero {
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ---------- ⑤ 实况信息栏（状态灯 + 版本/加密/版权，居中排布） ---------- */
+.system-block {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: var(--gap-md);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.system-block__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.system-block__meta {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  /* 混排行：拉丁走等宽，中文回落思源黑体（不掉系统兜底字） */
+  font-family: 'Roboto Mono', 'Noto Sans SC', 'Microsoft YaHei', monospace;
+}
+
+.status-lamp {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background-color: var(--text-secondary);
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.status-lamp--ok {
+  background-color: var(--color-ok, #6f8c5b);
+  box-shadow: 0 0 10px var(--color-ok, #6f8c5b);
+}
+
+.status-lamp--err {
+  background-color: var(--color-error, #b3453a);
+  box-shadow: 0 0 10px var(--color-error, #b3453a);
+}
+
+.status-lamp--pending {
+  opacity: 0.5;
+}
+
+.app-sidebar--collapsed .system-block {
+  align-items: center;
+}

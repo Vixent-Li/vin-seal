@@ -1,0 +1,29 @@
+{
+  "name": "vin-seal",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "check:fonts": "node scripts/check-fonts.mjs",
+    "check:type-floor": "node scripts/check-type-floor.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:all": "npm run check:fonts && npm run check:type-floor && npm run check:i18n && npm run check:tokens",
+    "prebuild": "npm run check:all"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "^8.21.3",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^7.1.2"
+  }
+}

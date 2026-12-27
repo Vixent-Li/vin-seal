@@ -1,0 +1,728 @@
+/*
+ * theme-interactions.css — VIN-Seal 合同管理器 Phase 3/4 交互层样式补充
+ * ------------------------------------------------------------------
+ * 用途：为表单抽屉、开票分段控件、发票号多标签输入、货物清单可编辑表格、
+ *       动态单据矩阵等交互组件提供拟态 / 流光 / 纸质契约风格样式。
+ *
+ * 硬性红线（违反即返工）：
+ *   1. 禁止任何运行时外链：不得使用 @import / url() / CDN 字体 / 外部图标。
+ *   2. 禁止引入任何组件库（shadcn/ui、Ant Design、Element Plus 等）样式。
+ *   3. 全站可见元素字号 >= 15px（含角标、提示文字、按钮 ×）。
+ *   4. 一切颜色 / 阴影 / 圆角 / 间距必须引用 theme.css 的 CSS 变量，
+ *      禁止硬编码色值；数字 / 金额类内容使用 var(--font-mono) + tabular-nums。
+ *   5. 主题切换（data-theme 切换）对 background-color / color / border-color /
+ *      box-shadow 追加 transition: var(--transition)。
+ *   6. 禁止 JS、禁止 @keyframes；文件末尾提供 prefers-reduced-motion 降级。
+ *
+ * 本文件只定义 theme.css 尚未覆盖的新类，不覆盖任何既有类。
+ */
+
+/* ============================================================
+ * 1. 表单（合同新增 / 编辑抽屉）
+ * ============================================================ */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-md);
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  min-width: 0;
+}
+
+.form-field__label {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.form-field__hint {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.form-field__hint--warn {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--warning);
+  transition: color var(--transition);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--gap-md);
+  margin-top: var(--gap-lg);
+  padding-top: var(--gap-md);
+  border-top: 1px solid var(--border-color);
+  transition: border-color var(--transition);
+}
+
+/* ============================================================
+ * 2. 开票开关（分段控件 —— 仅下框线样式，与下框线输入框同语言）
+ * ============================================================ */
+
+.seg {
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--gap-xs);
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border-color);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.seg__option {
+  appearance: none;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  margin-bottom: -1.5px;
+  padding: var(--gap-sm) var(--gap-md);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.seg__option:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.seg__option--active {
+  background-color: transparent;
+  border-bottom-color: var(--accent-ink);
+  color: var(--accent-ink);
+  font-weight: 700;
+  box-shadow: 0 2px 12px -6px var(--border-glow);
+}
+
+.seg__option--active:hover {
+  background-color: var(--bg-hover);
+  color: var(--accent-ink);
+}
+
+/* ============================================================
+ * 3. 发票号多标签输入
+ * ============================================================ */
+
+.tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) 2px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.tag-input:hover {
+  border-bottom-color: var(--border-glow);
+}
+
+.tag-input:focus-within {
+  border-bottom-color: var(--accent-ink);
+  box-shadow: 0 2px 12px -4px var(--border-glow);
+}
+
+.tag-input__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  padding: var(--gap-xs) var(--gap-sm);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-card-strong);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.tag-input__remove {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-min);
+  line-height: 1;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--gap-xs);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.tag-input__remove:hover {
+  color: var(--danger);
+  transition: color var(--transition);
+}
+
+.tag-input__field {
+  flex: 1 1 auto;
+  min-width: 120px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: transparent;
+  border: none;
+  outline: none;
+  padding: var(--gap-xs) var(--gap-sm);
+  transition: color var(--transition);
+}
+
+.tag-input__field::placeholder {
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  transition: color var(--transition);
+}
+
+/* ============================================================
+ * 4. 货物清单可编辑表格（TanStack Table）
+ * ============================================================ */
+
+.items-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.items-table th,
+.items-table td {
+  padding: var(--gap-sm) var(--gap-md);
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: middle;
+  transition: border-color var(--transition);
+}
+
+/* 表头内边距与单元格内输入框（+8px 内边距）对齐，杜绝表头/数值错位 */
+.items-table th {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-card-strong);
+  padding-left: calc(var(--gap-md) + var(--gap-sm));
+  padding-right: calc(var(--gap-md) + var(--gap-sm));
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.items-table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.items-table tbody tr:hover {
+  background-color: var(--bg-hover);
+  transition: background-color var(--transition);
+}
+
+.items-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cell-input {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: var(--gap-xs) var(--gap-sm);
+  outline: none;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.cell-input:hover {
+  border-color: var(--border-color);
+  transition: border-color var(--transition);
+}
+
+.cell-input:focus {
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--border-glow);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.cell-input--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cell-input--center {
+  text-align: center;
+}
+
+.cell-input--readonly {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  border-color: transparent;
+  cursor: default;
+  transition: color var(--transition);
+}
+
+.cell-input--readonly:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.row-delete-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-min);
+  line-height: 1;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: var(--gap-xs);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.row-delete-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.items-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--gap-md);
+  margin-top: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md);
+  border-top: 1px solid var(--border-glow);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background-color: var(--bg-card-strong);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.items-total {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  font-weight: 700;
+  color: var(--accent-ink);
+  transition: color var(--transition);
+}
+
+/* ============================================================
+ * 5. 动态单据矩阵（Phase 4）
+ * ============================================================ */
+
+.doc-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--gap-md);
+}
+
+.doc-column-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  padding: var(--gap-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.doc-column-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+}
+
+.doc-column-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-primary);
+  min-width: 0;
+  transition: color var(--transition);
+}
+
+.doc-column-card__count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  color: var(--text-secondary);
+  background-color: var(--bg-card-strong);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--gap-sm);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.doc-column-card__remove {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-min);
+  line-height: 1;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: var(--gap-xs);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.doc-column-card__remove:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.upload-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-xs);
+  min-height: 96px;
+  padding: var(--gap-md);
+  background-color: var(--bg-input);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.upload-slot:hover {
+  border-color: var(--border-glow);
+  transition: border-color var(--transition);
+}
+
+.upload-slot--dragover {
+  border-color: var(--accent);
+  border-style: dashed;
+  box-shadow: 0 0 0 2px var(--border-glow);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.upload-slot__hint {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.file-pill__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  line-height: 1;
+  color: var(--text-secondary);
+  background-color: var(--bg-card-strong);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+/* ============================================================
+ * 6. 其他
+ * ============================================================ */
+
+.preview-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gap-xl) var(--gap-lg);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-inset);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: center;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    color var(--transition);
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+/* ============================================================
+ * 低动效降级：关闭全部过渡
+ * ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-grid,
+  .form-grid__full,
+  .form-field,
+  .form-field__label,
+  .form-field__hint,
+  .form-field__hint--warn,
+  .form-actions,
+  .seg,
+  .seg__option,
+  .seg__option--active,
+  .tag-input,
+  .tag-input__tag,
+  .tag-input__remove,
+  .tag-input__field,
+  .tag-input__field::placeholder,
+  .items-table,
+  .items-table th,
+  .items-table td,
+  .items-table tbody tr,
+  .cell-input,
+  .cell-input--readonly,
+  .row-delete-btn,
+  .items-footer,
+  .items-total,
+  .doc-matrix,
+  .doc-column-card,
+  .doc-column-card__title,
+  .doc-column-card__count,
+  .doc-column-card__remove,
+  .upload-slot,
+  .upload-slot__hint,
+  .file-pill__icon,
+  .preview-placeholder,
+  .preview-canvas,
+  .preview-canvas img,
+  .preview-frame,
+  .sheet-tab,
+  .preview-docx,
+  .dialog-form {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   15. 预览引擎（Phase 5）
+   ============================================================ */
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+  flex-wrap: wrap;
+}
+
+.preview-canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card-strong);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: grab;
+  user-select: none;
+}
+
+.preview-canvas:active {
+  cursor: grabbing;
+}
+
+.preview-canvas img {
+  max-width: 92%;
+  max-height: 92%;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition);
+  will-change: transform;
+}
+
+.preview-frame {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card-strong);
+}
+
+.sheet-tabs {
+  display: flex;
+  gap: var(--gap-sm);
+  margin-bottom: var(--gap-md);
+  flex-wrap: wrap;
+}
+
+.sheet-tab {
+  padding: var(--gap-xs) var(--gap-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 15px;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.sheet-tab--active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.preview-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.preview-docx {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--gap-lg);
+  background-color: var(--bg-card-strong);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  line-height: 1.75;
+}
+
+.preview-docx table {
+  border-collapse: collapse;
+}
+
+.preview-docx td,
+.preview-docx th {
+  border: 1px solid var(--border-color);
+  padding: var(--gap-sm);
+  font-size: 15px;
+}
+
+.preview-docx img {
+  max-width: 100%;
+}

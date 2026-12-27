@@ -1,0 +1,580 @@
+/*
+ * 总览仪表台专属样式（dashboard.css）
+ * 类名统一 `dash-` 前缀，只新增类，不覆盖全局 .btn/.card/.table 等。
+ * 所有颜色/圆角/间距/阴影走 theme.css 设计令牌，双主题（data-theme）自动生效。
+ * 排版铁律：可见元素字号 ≥ 15px，行高 1.6 ~ 1.75。
+ */
+
+/* ============================================================
+   1. 页面骨架
+   ============================================================ */
+.dash-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+.dash-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.dash-head__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.dash-head__sub {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   2. 统计卡片网格
+   ============================================================ */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--gap-md);
+}
+
+.dash-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  padding: var(--gap-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition: background-color var(--transition),
+              border-color var(--transition),
+              box-shadow var(--transition);
+}
+
+.dash-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-lift), 0 0 12px var(--border-glow);
+}
+
+/* 欠款高亮变体：琥珀色边框 + 数字 */
+.dash-card--warn {
+  border-color: var(--warning);
+}
+
+.dash-card--warn .dash-card__value {
+  color: var(--warning);
+}
+
+.dash-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--accent-ink);
+  transition: color var(--transition);
+}
+
+.dash-card--warn .dash-card__icon {
+  color: var(--warning);
+}
+
+.dash-card__label {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.dash-card__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  transition: color var(--transition);
+}
+
+.dash-card__unit {
+  margin-left: var(--gap-xs);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   3. 榜单 / 图表面板
+   ============================================================ */
+.dash-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  padding: var(--gap-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition: background-color var(--transition),
+              border-color var(--transition),
+              box-shadow var(--transition);
+}
+
+.dash-panel:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-lift), 0 0 12px var(--border-glow);
+}
+
+.dash-panel__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.dash-empty {
+  padding: var(--gap-md);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ============================================================
+   4. 欠款排行卡片（我方合同号 + 合同信息卡）
+   ============================================================ */
+.dash-panel__count {
+  margin-left: var(--gap-md);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  color: var(--warning);
+}
+
+.debt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--gap-md);
+}
+
+.debt-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  cursor: pointer;
+  border-left: 4px solid var(--accent-strong);
+  animation: rise-in 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.debt-card:nth-child(2) { animation-delay: 40ms; }
+.debt-card:nth-child(3) { animation-delay: 80ms; }
+.debt-card:nth-child(4) { animation-delay: 120ms; }
+.debt-card:nth-child(5) { animation-delay: 160ms; }
+.debt-card:nth-child(6) { animation-delay: 200ms; }
+
+.debt-card--top {
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-lift), 0 0 14px var(--border-glow);
+}
+
+.debt-card:hover {
+  transform: translateY(-3px);
+}
+
+.debt-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.debt-card__rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--accent-strong);
+  color: var(--accent-strong-contrast);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-min);
+}
+
+.debt-card--top .debt-card__rank {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.debt-card__no {
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.debt-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.debt-card__party {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.debt-card__amount {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap-sm);
+  margin-top: var(--gap-xs);
+  padding: var(--gap-sm) 0;
+  border-top: 1px dashed var(--border-color);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.debt-card__amount-label {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.debt-card__amount-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--accent-ink);
+  margin-left: auto;
+}
+
+.debt-card--top .debt-card__amount-value {
+  color: var(--accent-ink);
+}
+
+.debt-card__amount-unit {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  color: var(--text-secondary);
+}
+
+/* 底部三格明细（签订日期 / 合同额 / 已付），不截断不错位 */
+.debt-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-sm);
+  margin-top: var(--gap-xs);
+}
+
+.debt-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.debt-card__stat-label {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.debt-card__stat-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.debt-more {
+  align-self: flex-start;
+  padding: var(--gap-sm) var(--gap-md);
+  border: 1px dashed var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.debt-more:hover {
+  color: var(--accent-ink);
+  border-color: var(--border-glow);
+  box-shadow: 0 0 12px var(--border-glow);
+}
+
+/* ============================================================
+   5. 融合图表（纯 SVG，年/月双层 X 轴 + 多指标组合）
+   ============================================================ */
+.fusion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.fusion__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  flex-wrap: wrap;
+}
+
+.fusion__hint {
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+}
+
+.fusion__hint--right {
+  margin-left: auto;
+}
+
+.fusion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  padding: 5px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition),
+              box-shadow var(--transition), background-color var(--transition);
+}
+
+.fusion-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-glow);
+}
+
+.fusion-chip--on {
+  color: var(--text-primary);
+  border-color: var(--border-glow);
+  background-color: var(--bg-hover);
+  box-shadow: 0 0 10px var(--border-glow);
+}
+
+.fusion-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.fusion-dot--m-total { background-color: var(--chart-total); }
+.fusion-dot--m-paid { background-color: var(--chart-paid); }
+.fusion-dot--m-unpaid { background-color: var(--chart-unpaid); }
+.fusion-dot--m-count { background-color: var(--chart-count); }
+
+.fusion__scroll {
+  overflow-x: auto;
+  padding-bottom: var(--gap-xs);
+}
+
+.fusion__stage {
+  position: relative;
+}
+
+.fusion-grid {
+  stroke: var(--border-color);
+  stroke-width: 1;
+  transition: stroke var(--transition);
+}
+
+.fusion-axis {
+  fill: var(--text-secondary);
+  font-size: var(--font-size-min);
+}
+
+.fusion-year {
+  fill: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  letter-spacing: 0.08em;
+}
+
+.fusion-year-line {
+  stroke: var(--border-glow);
+  stroke-width: 1;
+}
+
+.fusion-hit {
+  fill: transparent;
+  transition: fill var(--transition);
+}
+
+.fusion-hit--on {
+  fill: var(--bg-hover);
+}
+
+.fusion-bar {
+  transition: y 320ms cubic-bezier(0.4, 0, 0.2, 1),
+              height 320ms cubic-bezier(0.4, 0, 0.2, 1),
+              filter var(--transition);
+  animation: bar-grow 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.fusion-bar--on {
+  filter: brightness(1.15);
+}
+
+.fusion-bar--m-total { fill: var(--chart-total); }
+.fusion-bar--m-paid { fill: var(--chart-paid); }
+.fusion-bar--m-unpaid { fill: var(--chart-unpaid); }
+
+.fusion-line {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+  animation: fade-in 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.fusion-line-dot {
+  fill: var(--bg-card);
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+  transition: r var(--transition);
+}
+
+.fusion-line-dot:hover {
+  r: 5.5;
+}
+
+.fusion-tooltip {
+  position: absolute;
+  top: 4px;
+  z-index: 5;
+  min-width: 180px;
+  padding: var(--gap-sm) var(--gap-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lift), 0 0 14px var(--border-glow);
+  pointer-events: none;
+  animation: fade-in 140ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.fusion-tooltip__head {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+  color: var(--text-primary);
+  padding-bottom: var(--gap-xs);
+  margin-bottom: var(--gap-xs);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.fusion-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  line-height: 1.8;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.fusion-tooltip__row .mono {
+  margin-left: auto;
+  padding-left: var(--gap-md);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   6. 底部快捷入口
+   ============================================================ */
+.dash-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-md);
+}
+
+/* ============================================================
+   7. 回收区域卡片网格
+   ============================================================ */
+.recycle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--gap-md);
+}
+
+.recycle-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  animation: rise-in 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.recycle-card:nth-child(2n) { animation-delay: 60ms; }
+.recycle-card:nth-child(3n) { animation-delay: 120ms; }
+
+.recycle-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+}
+
+.recycle-card__no,
+.recycle-card__doc {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-min);
+}
+
+.recycle-card__doc {
+  padding: 0 var(--gap-sm);
+  background-color: var(--bg-card-strong);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.recycle-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recycle-card__meta {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-min);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

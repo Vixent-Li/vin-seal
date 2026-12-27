@@ -1,0 +1,17 @@
+{
+  "sidebar.toggleTheme": { "zh": "明暗切换", "en": "Theme" },
+  "sidebar.toggleLang": { "zh": "切换语言", "en": "Switch language" },
+  "sidebar.themeDay": { "zh": "日", "en": "Day" },
+  "sidebar.themeNight": { "zh": "夜", "en": "Night" },
+  "sidebar.timezone": { "zh": "时区", "en": "Timezone" },
+  "sidebar.collapse": { "zh": "收起侧栏", "en": "Collapse" },
+  "sidebar.expand": { "zh": "展开侧栏", "en": "Expand" },
+  "sidebar.clock": { "zh": "当前时间", "en": "Current time" },
+  "sidebar.resize": { "zh": "拖拽调整宽度", "en": "Resize" },
+  "sidebar.db": { "zh": "数据库", "en": "Database" },
+  "sidebar.dbOk": { "zh": "数据库连接正常", "en": "Database connected" },
+  "sidebar.dbErr": { "zh": "数据库连接异常", "en": "Database unreachable" },
+  "sidebar.apiOk": { "zh": "接口服务正常", "en": "API healthy" },
+  "sidebar.apiErr": { "zh": "接口服务异常", "en": "API unreachable" },
+  "sidebar.version": { "zh": "版本 {version}", "en": "Version {version}" }
+}

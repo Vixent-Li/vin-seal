@@ -1,0 +1,9 @@
+# 微章（VIN-Seal）后端依赖基线（Python 3.11+）
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.9
+sqlcipher3>=0.7
+pywebview>=5.1
+pystray>=0.19.5
+Pillow>=10.3
+pythonnet>=3.0; sys_platform == "win32"

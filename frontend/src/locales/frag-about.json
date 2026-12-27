@@ -1,0 +1,11 @@
+{
+  "about.tagline": { "zh": "合同与单据全生命周期管理器", "en": "Contracts & documents, end to end" },
+  "about.copyright": { "zh": "版权", "en": "Copyright" },
+  "about.github": { "zh": "GitHub 主页", "en": "GitHub" },
+  "about.email": { "zh": "联系邮箱", "en": "Email" },
+  "about.license": { "zh": "开源协议", "en": "License" },
+  "about.thanks": { "zh": "技术致谢", "en": "Built with" },
+  "about.dataSecurityValue": { "zh": "AES-256 全库加密 · 数据全部本地存储", "en": "AES-256 full-database encryption · all data stays local" },
+  "about.builtOn": { "zh": "基于 VINLAB 平台构建", "en": "Built on the VINLAB platform" },
+  "about.title": { "zh": "关于", "en": "About" }
+}

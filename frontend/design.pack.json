@@ -1,0 +1,12 @@
+{
+  "id": "seal-parchment",
+  "name": "Seal Parchment",
+  "name_zh": "宣纸契约",
+  "themes": ["light", "dark"],
+  "default_theme": "light",
+  "radius": { "card": 10, "chip": 6, "button": 6 },
+  "type_scale": [15, 16, 17, 19, 20, 21, 24, 28, 30, 36],
+  "motion": { "duration": 180, "ease": "cubic-bezier(0.22, 1, 0.36, 1)" },
+  "description_zh": "古典宣纸 / 黑胶书房双主题：暖羊皮纸亮色与深炭褐暗色，朱砂→琥珀金强调色，拟态柔光质感（L2 取值层）。",
+  "description_en": "Classical parchment / vinyl study dual theme: warm parchment light and deep charcoal-brown dark, cinnabar-to-amber accents, soft neumorphic sheen (L2 value layer)."
+}

@@ -1,0 +1,88 @@
+/* ============================================================
+   base.css —— 全局排版铁律与基础重置
+   红线：任何可见元素字号 >= 15px；数字/金额/编号/日期走 .mono；
+        禁止外部字体/图标资源（字体由 @fontsource 本地引入）。
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* 字号地板：小号控件一律 15px，绝不更小 */
+button,
+input,
+select,
+textarea,
+th,
+td,
+label,
+small,
+caption,
+figcaption,
+.badge,
+.badge--count,
+.badge--warn {
+  font-size: 15px;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 20px; }
+h3 { font-size: 17px; }
+
+a {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: var(--font-serif);
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-serif);
+}
+
+/* 等宽数据对齐：数字、金额、编号、日期、计数统一入口 */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* 键盘可达性 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-glow);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

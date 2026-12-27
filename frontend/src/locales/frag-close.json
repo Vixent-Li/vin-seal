@@ -1,0 +1,15 @@
+{
+  "close.title": { "zh": "关闭时怎么做？", "en": "What should happen on close?" },
+  "close.subtitle": { "zh": "选择一种处理方式，可勾选记住，下次直接生效。", "en": "Pick an option; check remember to apply it next time." },
+  "close.trayOption": { "zh": "到任务栏", "en": "Minimize to tray" },
+  "close.trayHint": { "zh": "窗口隐藏到任务栏小图标，双击图标即可回来。", "en": "Hide to the taskbar tray; double-click the icon to return." },
+  "close.quitOption": { "zh": "退出应用", "en": "Quit" },
+  "close.quitHint": { "zh": "主界面与后台服务一起关闭，完全退出。", "en": "Closes the UI and backend together, fully exiting." },
+  "close.remember": { "zh": "记住我的选择（可在设置中修改）", "en": "Remember my choice (changeable in settings)" },
+  "close.cancel": { "zh": "取消", "en": "Cancel" },
+  "close.confirm": { "zh": "确定", "en": "OK" },
+  "settings.closeBehavior": { "zh": "关闭行为", "en": "On close" },
+  "settings.closeAsk": { "zh": "每次询问", "en": "Ask" },
+  "settings.closeTray": { "zh": "到任务栏", "en": "To tray" },
+  "settings.closeQuit": { "zh": "直接退出", "en": "Quit" }
+}

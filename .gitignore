@@ -1,0 +1,21 @@
+# 运行产物与本地环境
+data/
+exports/
+.venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+node_modules/
+frontend/out/
+frontend/.next/
+release/
+dist/
+build/
+
+# 允许入库的例外
+!data/.gitkeep
+
+# 开发 / 内部资产（本地保留，不入库）
+docs/
+frontend/PORTING.md
+scripts/smoke_p1.py
