@@ -35,8 +35,8 @@ CONFIG_PATH = DATA_DIR / "config.json"
 # 前端为 Next.js 静态导出（P2 迁移后构建产物落在 frontend/out）
 FRONTEND_DIST = RESOURCE_DIR / "frontend" / "out"
 ASSETS_DIR = RESOURCE_DIR / "backend" / "assets"
-APP_VERSION = "Beta 0.1.0"
-APP_SEMVER = "0.1.0"  # 数字版本（与 vin.manifest.json / 发布 tag 对齐，供自动更新比对）
+APP_VERSION = "Beta 0.1.1"
+APP_SEMVER = "0.1.1"  # 数字版本（与 vin.manifest.json / 发布 tag 对齐，供自动更新比对）
 
 
 def resource_path(*parts: str) -> Path:
